@@ -1,0 +1,39 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'war'
+    id 'org.springframework.boot' version '3.0.0'
+    id 'io.spring.dependency-management' version '1.0.15.RELEASE'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+sourceCompatibility = '17'
+targetCompatibility = '17'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'javax.servlet:javax.servlet-api:4.0.1'
+    implementation 'org.apache.tomcat.embed:tomcat-embed-core:10.1.0'
+    implementation 'org.apache.tomcat.embed:tomcat-embed-jasper:10.1.0'
+    implementation 'org.xerial:sqlite-jdbc:3.43.2.1'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.xerial:sqlite-jdbc:3.43.2.1'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+war {
+    archiveFileName = 'project-java-Myserytale.war'
+}
+
+test {
+    useJUnitPlatform()
+}

@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option java_package = "org.example.grpc";
+option java_outer_classname = "FlightServiceProto";
+
+service FlightService {
+  rpc GetFlight (FlightRequest) returns (FlightResponse);
+}
+
+message FlightRequest {
+  int32 id = 1;
+}
+
+message FlightResponse {
+  int32 id = 1;
+  string destination = 2;
+  string departureTime = 3;
+  string airport = 4;
+  int32 availableSeats = 5;
+}

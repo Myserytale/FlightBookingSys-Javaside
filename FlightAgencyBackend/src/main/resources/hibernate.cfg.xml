@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- Database connection settings -->
+        <property name="hibernate.connection.driver_class">org.sqlite.JDBC</property>
+        <property name="hibernate.connection.url">jdbc:sqlite:C:/Users/Admin/source/repos/mpp-cs-ubbcluj/project-c-Myserytale/FlightAgency/bin/Debug/net9.0-windows/travel_agency.db</property>
+        <property name="hibernate.connection.username"></property>
+        <property name="hibernate.connection.password"></property>
+
+        <!-- Hibernate settings -->
+        <property name="hibernate.dialect">org.example.utils.SQLiteDialect</property>
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+        <property name="hibernate.hbm2ddl.auto">validate</property>
+
+        <!-- Annotated classes -->
+        <mapping class="org.example.models.Flight"/>
+        <mapping class="org.example.models.Ticket"/>
+        <mapping class="org.example.models.User"/>
+    </session-factory>
+</hibernate-configuration>
